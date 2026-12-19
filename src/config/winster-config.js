@@ -1,5 +1,5 @@
 const Winston = require('winston');
-require('winston-logstash');
+const {Logstash} = require('winston-logstash');
 
 module.exports = {
   development: [
@@ -16,7 +16,7 @@ module.exports = {
       }
     },
     {
-      transporter: Winston.transports.Logstash,
+      transporter: Logstash,
       options: {
         name: 'logstash',
         node_name: 'my node name',
